@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My 2027 MLO Personal OS</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#a8843c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="2027 OS">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<meta name="description" content="A personal 2027 life planner, CRM, 90-day new MLO action plan, and 30-day content planner with frosted-glass seasonal design.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Fraunces:opsz,wght@9..144,300&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--card:rgba(255,255,255,.68);--ink:#3b2f33;--mute:#806f74;--a:#c4768a;--b:#8aa58a;--gold:#a8843c;--line:rgba(120,90,80,.18);--g1:#f3c9d2;--g2:#cfe0cb}
+[data-season=summer]{--bg:#faf3e4;--a:#c0643f;--b:#2e8482;--g1:#f4c3a4;--g2:#b4dcd8;--ink:#3a2c24;--mute:#7d6a5c}
+[data-season=fall]{--a:#a84c2a;--b:#7c7f3a;--g1:#e8bd9a;--g2:#d3d3a5;--bg:#f7efe2;--ink:#372a20;--mute:#7b6857}
+[data-season=winter]{--bg:#f7f9fc;--a:#27456e;--b:#6f9fc4;--g1:#c9ddf0;--g2:#dbe6f5;--ink:#1f2c42;--mute:#5d6a80}
+[data-mode=dark]{--bg:#1d1417;--card:rgba(58,40,45,.62);--ink:#f5e9e6;--mute:#bfa9a9;--line:rgba(255,225,200,.14);--g1:#5a2a3a;--g2:#24392c;--gold:#d8b466;--a:#e094a8;--b:#9fbf9f}
+[data-mode=dark][data-season=summer]{--bg:#1b1512;--g1:#5c2c1c;--g2:#10403f;--a:#e8906a;--b:#63bab6}
+[data-mode=dark][data-season=fall]{--bg:#1c1209;--g1:#5f2a14;--g2:#3a3b16;--a:#e0825a;--b:#b4b866}
+[data-mode=dark][data-season=winter]{--bg:#0c1424;--card:rgba(30,46,76,.62);--g1:#1d3a66;--g2:#203250;--a:#9cc4f0;--b:#7fb2d6;--ink:#eaf1fb;--mute:#a3b3cc;--line:rgba(200,220,255,.15)}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;font:14px/1.45 Figtree,system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(60% 45% at 0 0,var(--g1),transparent 70%),radial-gradient(60% 45% at 100% 0,var(--g2),transparent 70%),var(--bg);background-attachment:fixed;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:auto;padding:14px;position:relative}
+header{text-align:center}
+h1{font:400 clamp(22px,5vw,40px)/1.2 'Cinzel Decorative',serif;text-transform:uppercase;margin:8px 0;letter-spacing:.06em}
+h1 svg{width:.8em;height:.8em;vertical-align:-.05em;margin-left:10px;color:var(--gold)}
+.photos{display:flex;justify-content:center}.photos label{width:72px;height:72px;border-radius:50%;border:2px solid var(--gold);background:var(--card);display:grid;place-items:center;overflow:hidden;cursor:pointer;font-size:22px;color:var(--gold)}
+.photos label+label{margin-left:-16px}.photos img{width:100%;height:100%;object-fit:cover}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+label:focus-within,:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin:8px 0}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);padding:0;cursor:pointer}.dot.on{box-shadow:0 0 0 2px var(--gold)}
+nav{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line);margin:10px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;text-transform:uppercase;letter-spacing:.12em;font-size:11px;white-space:nowrap;padding:11px 10px;min-height:40px}
+nav button.on{border-bottom-color:var(--gold);color:var(--gold)}
+button,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--gold);border-radius:30px;padding:6px 13px;cursor:pointer;min-height:34px}
+button.x{border:0;background:none;color:var(--mute);padding:2px 8px;font-size:17px;min-height:28px}
+button.pri{background:var(--gold);color:#fff}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;max-width:100%;min-width:0}
+select option{color:#222;background:#fff}
+input[type=number]{width:92px}textarea{width:100%;min-height:72px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);flex:none}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:start}
+@media(max-width:860px){.cols,.two{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:14px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(40,20,20,.09);padding:16px;position:relative;min-width:0}
+.card:before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.lab{text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:600;color:var(--gold);margin:0 0 10px}
+.stack>*+*{margin-top:14px}
+.num{font:300 34px/1.1 Fraunces,serif}.num small{font-size:14px;color:var(--mute)}
+.greet{font:italic 500 clamp(28px,5vw,44px)/1.1 'Cormorant Garamond',serif;margin:0}
+.hero{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:8px;align-items:center;padding:4px 0;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.done{text-decoration:line-through;color:var(--mute)}.mute{color:var(--mute);font-size:12.5px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.week button{border-radius:14px;padding:6px 2px}.week button.on{background:var(--gold);color:#fff}
+.week b{display:block;font:300 20px Fraunces,serif}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--gold))}
+.circ{width:36px;height:36px;border-radius:50%;padding:0}.circ.on{background:var(--gold);color:#fff}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%}td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+td.wrapcell{white-space:normal;min-width:190px}
+td input{width:100%;min-width:85px}td input[type=checkbox]{min-width:18px;width:18px}
+.tag{float:right;font-size:11px;letter-spacing:0;text-transform:none;border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--mute)}
+.pill{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal button{border-radius:10px;min-height:58px;padding:3px;border-color:var(--line);display:flex;flex-direction:column;align-items:center}
+.cal button.hol{background:color-mix(in srgb,var(--gold) 28%,transparent)}.cal button.exam{border:2px solid var(--a)}
+.pip{display:inline-block;width:8px;height:8px;border-radius:50%;margin:1px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.sub button.on{background:var(--gold);color:#fff}
+.swipe{width:100%;accent-color:var(--gold);height:34px}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--gold);border-radius:22px;max-width:min(560px,92vw);width:100%}
+.rule{font:italic 500 23px/1.35 'Cormorant Garamond',serif}
+svg text{fill:var(--mute);font-size:10px}
+.wave{animation:w 3s linear infinite}@keyframes w{to{transform:translateX(-60px)}}
+.errbox{background:#fff3f3;color:#7a1c1c;border:1px solid #d98282;border-radius:16px;padding:12px 14px;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<div class="wrap">
+<header><div class="photos" id="photos"></div><h1 id="title">My 2027 OS</h1>
+<div class="tools" id="tools"></div><div class="mute" id="status" role="status">Saved on this device</div></header>
+<nav id="nav" aria-label="Planner sections"></nav>
+<div class="tools" id="dates"></div>
+<main id="main" class="stack"></main>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'), iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const D=s=>{const[y,m,d]=(s||'2027-01-01').split('-').map(Number);return new Date(y,m-1,d,12)}, add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const monday=s=>add(s,-((D(s).getDay()+6)%7)), diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const fmt=(s,o={month:'short',day:'numeric'})=>D(s).toLocaleDateString('en-US',o);
+const N=v=>Number(v)||0, sum=(a,f=x=>x)=>a.reduce((t,x)=>t+N(f(x)),0), money=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:Math.abs(n%1)>0?2:0});
+const pct=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0, uid=()=>Math.random().toString(36).slice(2,9);
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const today=()=>iso(new Date()), inYear=s=>s<'2027-01-01'?'2027-01-01':s>'2027-12-31'?'2027-12-31':s;
+
+addEventListener('error',ev=>{const m=$('#main');if(m&&!m.innerHTML.trim())m.innerHTML=`<div class="errbox">Startup error: ${E(ev.message||'Unknown error')}</div>`});
+
+/* ---------- 90-DAY NEW MLO ACTION PLAN DATA ---------- */
+const PHASES=['Days 1–30 · Foundation, Compliance & Sphere','Days 31–60 · Momentum, Partners & Pre-Approvals','Days 61–90 · Pipeline Execution, Closings & Scale'];
+const METRICS=[['closed','Closed loans',3],['apps','Applications taken',8],['pre','Pre-approvals',12],['talks','Sales conversations',150],['partners','Realtor & partner meetings',20],['videos','Videos posted',13]];
+const WEEKPLAN=[
+  {loan:'Complete onboarding, LOS setup, NMLS bio & compliance sign-off. Import 100 sphere contacts into CRM.',content:'Lock 3 content pillars & batch-script Days 1–7. Film Video 1: Who I help & how.',steps:['Confirm NMLS ID & state licenses in email signature','Configure LOS & pricing engine templates','Import 100 friends, family, past coworkers into CRM','Define ideal client profile (FTHB, move-up, investor)']},
+  {loan:'Call or text 25 contacts from your sphere to announce your launch; book 2 realtor coffee chats.',content:'Post Days 2–7 content. Reply to every comment within 2 hours.',steps:['Send 25 personal launch texts (no pitch, just update)','Log every reply & follow-up date in CRM','Book 2 realtor/agent intro meetings','Create a 1-page pre-approval checklist PDF']},
+  {loan:'Meet 3 realtors; agree on a weekly update rhythm (Tuesday/Thursday file updates).',content:'Batch-film Days 8–14 (myth-busting & credit basics). Share realtor coffee tag.',steps:['Prepare 3-bullet value prop for agents','Offer co-branded open house flyer template','Run 3 buyer discovery role-plays','Set up CRM follow-up cadence for warm leads']},
+  {loan:'Audit every open lead from Month 1; move ready buyers into full application & pre-approval.',content:'Post Days 15–21. Review Month 1 analytics & double down on top hook.',steps:['Follow up all active leads (call + text + email)','Collect W-2s, paystubs, bank statements cleanly','Target 2–3 completed applications','Score Days 1–30 KPIs vs target']},
+  {loan:'Co-host or schedule a First-Time Homebuyer Q&A (live or coffee workshop) with a realtor.',content:'Promote the FTHB Q&A across Stories & short-form video.',steps:['Confirm date, slide deck & registration link with partner','Invite 30 sphere & warm CRM contacts','Film 3 quick teaser clips','Confirm NMLS/equal housing disclosures on slides']},
+  {loan:'Ask every warm conversation and past coworker for 1–2 introductions to buyers or agents.',content:'Film Days 22–28 (down payment, DTI, closing costs).',steps:['Send 10 referral-ask messages to biggest supporters','Follow up FTHB attendees within 24 hours','Add 20 new prospects to CRM','Attend 1 local networking / brokerage meeting']},
+  {loan:'Clear underwriting conditions fast on active files; send proactive Friday status emails to agents.',content:'Post behind-the-scenes "Day in the life of a loan file" (zero client info).',steps:['Check pipeline conditions every morning at 9 AM','Send Friday update to buyer + buyer agent + listing agent','Verify rate-lock expiration dates','Log 25 outreach touches this week']},
+  {loan:'Mid-plan audit: review conversion rates (Talks → Apps → Pre-approvals). Cut low-ROI tasks.',content:'Repurpose your #1 performing video from Month 1 with a sharper hook.',steps:['Calculate talk-to-app conversion rate','Review realtor partners who actually send leads','Drop dead leads into monthly nurture','Script next 2 weeks of FAQs from real calls']},
+  {loan:'Re-engage every pre-approved buyer still shopping; offer updated payment scenarios.',content:'Answer the top 3 real buyer objections from this month in short videos.',steps:['Send "rates & market check-in" to shopping buyers','Run payment comparisons (e.g., buy-down vs seller credit)','Check in with partners on upcoming listings','Book 2 new agent meetings']},
+  {loan:'Expand referral bench: meet 3 new partners (financial planner, CPA, insurance agent, or realtor).',content:'Film a partner spotlight or joint FAQ clip.',steps:['Identify 3 non-agent referral partners','Prepare a mutual-referral intro pitch','Send co-marketing idea after meeting','Log partner notes & next touch in CRM']},
+  {loan:'Lock down closing dates, CD timing, insurance binders, and final underwriting conditions.',content:'Film "From Offer to Keys" timeline series.',steps:['Confirm closing disclosure (CD) 3-day timeline','Double-check appraisal & title clearance','Send clear-to-close celebration message to agents','Block time for closing gifts/cards']},
+  {loan:'Request Google/Zillow reviews and referrals from every closed or near-close client.',content:'Share approved client wins/FAQs (written permission required).',steps:['Send review link immediately after CTC/closing','Ask for 1 referral once the client shares positive feedback','Add closed clients to annual mortgage review calendar','Update CRM stage to Won for Goal & Scoreboard sync']},
+  {loan:'Full 90-day scorecard review: audit closings, volume, referral sources & design Days 91–180.',content:'Film 90-day reflection: what I learned helping buyers.',steps:['Compare all 6 KPIs against 90-day targets','Identify top 2 lead sources to double down on','Clean CRM tags & archive stale leads','Set Q2 income, loan & content targets']}
+];
+
+/* ---------- 30-DAY CONTENT PLANNER SEED ---------- */
+const CONTENT30 = [
+  [1,'Authority','Who I help & why I became an MLO','TikTok/Reels','Introduce yourself, who you serve, and how buyers can reach you.'],
+  [2,'Education','What pre-approval actually means (in 30s)','TikTok/Reels','Difference between pre-qual vs pre-approval and why sellers care.'],
+  [3,'Myth-Bust','Myth: You need 20% down to buy a home','TikTok/Reels','Explain common low-down-payment loan options (general terms).'],
+  [4,'Checklist','5 documents to gather before applying','Carousel/IG','W-2s, paystubs, bank statements, ID, tax returns.'],
+  [5,'BTS','My morning routine as a new MLO','Stories/TT','Show pipeline review, coffee, and daily non-negotiables.'],
+  [6,'Education','How credit scores affect your buying power','TikTok/Reels','High-level credit tier impact without quoting specific rates.'],
+  [7,'CTA','Want a free buyer gameplan? DM "READY"','TikTok/Reels','Soft invitation to book a quick 15-min discovery call.'],
+  [8,'Myth-Bust','Myth: Checking your credit ruins your score','TikTok/Reels','Explain mortgage inquiry shopping window & soft vs hard pulls.'],
+  [9,'Education','What is DTI (Debt-to-Income) simply explained','TikTok/Reels','Use a simple pizza/budget analogy anyone can understand.'],
+  [10,'Local','3 things I love about our local market right now','TikTok/Reels','Hyper-local credibility (neighborhoods, parks, new builds).'],
+  [11,'BTS','What actually happens in underwriting','TikTok/Reels','Demystify conditions so buyers stop fearing the process.'],
+  [12,'Education','Closing costs explained: what are you paying for?','Carousel/IG','Appraisal, title, escrow, prepaid taxes/insurance.'],
+  [13,'Partner','Coffee chat takeaway with a local realtor','TikTok/Reels','Tag the agent (with permission) & share 1 buyer tip.'],
+  [14,'Q&A','Answering your top question from this week','TikTok/Reels','Pick a real DM or comment and answer directly to camera.'],
+  [15,'Myth-Bust','Myth: Renting is always cheaper than buying','TikTok/Reels','Balanced view: equity vs flexibility—know your horizon.'],
+  [16,'Education','3 things NOT to do before closing day','TikTok/Reels','Don’t buy a car, open credit cards, or switch jobs mid-file.'],
+  [17,'Checklist','First-Time Homebuyer timeline: offer to keys','Carousel/IG','Day 1 contract → inspection → appraisal → CTC → keys.'],
+  [18,'Story','Why I answer my phone on weekends','TikTok/Reels','Position yourself as responsive & agent-friendly.'],
+  [19,'Education','Fixed-rate vs ARM: the 30-second breakdown','TikTok/Reels','Explain predictability vs shorter-term planning.'],
+  [20,'CTA','Planning to buy in 6–12 months? Start here','TikTok/Reels','Encourage early planning instead of waiting until finding a house.'],
+  [21,'BTS','Weekly win + lesson learned this week','Stories/TT','Share progress transparently (no client personal data).'],
+  [22,'Myth-Bust','Myth: Self-employed buyers can’t get a mortgage','TikTok/Reels','Explain how tax returns & 2-year averages are reviewed.'],
+  [23,'Education','How seller credits can lower upfront costs','TikTok/Reels','Explain negotiating credits for closing costs or buydowns.'],
+  [24,'Local','First-time buyer price point check in our area','TikTok/Reels','Educational snapshot of what different areas look like.'],
+  [25,'Partner','Questions every buyer should ask their lender','Carousel/IG','Empower buyers—positions you as transparent & trustworthy.'],
+  [26,'Education','What is escrow (and why your payment changes)?','TikTok/Reels','Explain taxes & homeowners insurance inside escrow.'],
+  [27,'Q&A','Breaking down a real buyer myth from DMs','TikTok/Reels','Use reply-to-comment sticker for extra engagement.'],
+  [28,'Story','Behind a smooth closing: teamwork with agents','TikTok/Reels','Highlight communication habits (written permission if client mentioned).'],
+  [29,'CTA','Agent partners: how I make your closings smoother','LinkedIn/IG','Direct B2B value prop for realtors & referral partners.'],
+  [30,'Reflect','30 days of posting: what I learned + ask me anything','TikTok/Reels','Recap takeaways & ask audience what to cover next month.']
+];
+
+/* ---------- storage ---------- */
+const LS='planner2027_mlo_v2';
+let S={}; try{S=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+let UI={tab:'Today',date:inYear(today()),sub:'Month',csub:'30-Day Planner',crm:'Dashboard'}; try{Object.assign(UI,JSON.parse(sessionStorage.getItem(LS+'ui'))||{})}catch(e){}
+
+const DEF={
+ cfg:()=>({name:'',planner:'My 2027 OS',season:'auto',mode:'',
+  rules:[{t:'Body and mind regime comes first thing.'},{t:'5 sales conversations before noon.'},{t:'One video or reel planned every day.'},{t:'Pay the cards before the extras.'}],
+  trackers:[{n:'Morning vitamins'},{n:'Night vitamins'},{n:'Read 20 pages'},{n:'10k steps'},{n:'Stretching'}],
+  habits:[{n:'Up by 7:00 AM'},{n:'Phone away by 10:30 PM'},{n:'Move 20 min'},{n:'In bed by 11:00 PM'},{n:'Meditate or journal'}],
+  bed:[{n:'No screens 30 min before'},{n:'Room cool and dark'},{n:'No caffeine after 2 PM'}],
+  am:[{n:'Cleanse'},{n:'Serum'},{n:'Moisturize'},{n:'Sunscreen'}],pm:[{n:'Remove makeup'},{n:'Cleanse'},{n:'Treatment'},{n:'Night cream'}],hair:[{n:'Pre-wash oil'},{n:'Shampoo and condition'},{n:'Mask'},{n:'Heat protectant'}],
+  water:2500,pages:20,hotw:{}}),
+ school:()=>({courses:[],sessions:[],exams:[],study:[],goalH:15,hol:[
+  ['01-01',"New Year's Day"],['01-18','MLK Jr. Day'],['02-14',"Valentine's Day"],['02-15',"Presidents' Day"],['03-15','Spring break',5],['03-28','Easter'],['05-09',"Mother's Day"],['05-31','Memorial Day'],['06-18','Juneteenth (observed)'],['06-20',"Father's Day"],['07-05','Independence Day (observed)'],['09-06','Labor Day'],['10-11',"Indigenous Peoples' / Columbus Day"],['10-31','Halloween'],['11-11','Veterans Day'],['11-25','Thanksgiving'],['12-24','Christmas (observed)'],['12-31',"New Year's Eve"]
+ ].flatMap(([d,n,len])=>Array.from({length:len||1},(_,i)=>({date:add('2027-'+d,i),name:n}))).filter(h=>h.date<'2028')}),
+ gym:()=>({day1:0,lifts:{},days:[
+  {name:'Pilates',warm:'5 min breathing and roll-downs',ex:'Pilates class or video | 45 min',fin:'Stretch'},
+  {name:'Lower body + run',warm:'5 min easy jog\nGlute bridges\nLeg swings',ex:'Hip thrust | 4×10–12\nRomanian deadlift | 4×8–10\nWalking lunge | 3×12 each',fin:'20 min easy run'},
+  {name:'Upper body',warm:'Band pull-aparts\nArm circles',ex:'Lat pulldown | 4×10\nDumbbell shoulder press | 3×10\nSeated row | 3×12',fin:'Core circuit'},
+  {name:'Walk + mobility',warm:'',ex:'Brisk walk | 30–45 min',fin:'10 min mobility'},
+  {name:'Lower body',warm:'5 min bike\nBodyweight squats',ex:'Squat | 4×8\nLeg press | 3×12\nHamstring curl | 3×12',fin:'10 min incline walk'},
+  {name:'Full body + cardio',warm:'5 min easy cardio',ex:'Deadlift | 3×6\nPush-up | 3×AMRAP\nKettlebell swing | 3×15',fin:'Intervals 10 min'},
+  {name:'Rest',warm:'',ex:'',fin:'Gentle stretch'}]}),
+ money:()=>({start:0,freq:'Biweekly',incomes:[],savings:[{id:uid(),name:'Emergency fund',budget:0}],bills:[],debts:[],subs:[],vars:[{name:'Groceries',budget:0,need:true},{name:'Gas and transport',budget:0,need:true},{name:'Dining out',budget:0,need:false},{name:'Shopping and beauty',budget:0,need:false}],budgets:{},paid:{},over:{},oneoff:[],irregular:[],log:[],review:{},extra:0,net:[],netGoal:0}),
+ goals:()=>({wheel:{},focus:{},list:[
+  ['Close 3 mortgage loans','Money',3,'loans','2027-03-31'],
+  ['Complete 90-day MLO plan','Money',100,'%','2027-03-31'],
+  ['Finish 30-day content sprint','Content',30,'videos','2027-01-31'],
+  ['Pay down credit cards','Money',0,'$','2027-06-30'],
+  ['Build 20 realtor relationships','People',20,'partners','2027-03-31'],
+  ['Keep body & mind regime','Mind',100,'%','2027-12-31']
+ ].map(([name,cat,target,unit,due])=>({id:uid(),name,cat,target,unit,due,current:0,link:name==='Close 3 mortgage loans'?'Closed loans (CRM)':'',q1:'',q2:'',q3:'',q4:''}))}),
+ work:()=>({jobs:[{name:'MLO Commission',rate:0},{name:'Other Income',rate:0}],shifts:[]}),
+ invest:()=>({roth:[],limits:{2026:7500,2027:7500},taxYear:2027,hold:{roth:[],brok:[],frac:[]},dep:{brok:[],frac:[]},plan:[],done:{},rate:7,monthly:100}),
+ content:()=>({
+  posts:[],
+  plan30:CONTENT30.map(([day,pillar,hook,platform,notes])=>({id:uid(),day,pillar,hook,platform,notes,status:'Idea'})),
+  links:[{name:'Booking Link',url:''},{name:'Zillow / Reviews',url:''},{name:'LTK / Storefront',url:''}],
+  products:[],ideas:''
+ }),
+ plan90:()=>({
+  start:'2027-01-01',
+  target:Object.fromEntries(METRICS.map(m=>[m[0],m[2]])),
+  log:{},done:{},stepDone:{},
+  daily:[
+    {n:'5 sales conversations (calls, texts, or DMs)'},
+    {n:'Follow up every due lead in the CRM'},
+    {n:'1 realtor or referral partner touch'},
+    {n:'30 min content (script, film, or edit)'},
+    {n:'Reply to all comments & messages'}
+  ],
+  weeks:WEEKPLAN.map(w=>({loan:w.loan,content:w.content,steps:w.steps}))
+ }),
+ photos:()=>({a:'',b:''}), crmC:()=>({list:[]}), crmD:()=>({list:[],quota:{}}), crmA:()=>({list:[]}), gcal:()=>({cals:{},auto:false,on:false,sent:{}})
+};
+const fresh={};
+function doc(k){ if(S[k])return S[k].v; if(!fresh[k])fresh[k]=k.startsWith('d2027')||k.startsWith('d2')?{}:DEF[k](); return fresh[k]; }
+function persist(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){status('This browser is not keeping data. Create a backup.')}}
+function save(k){const v=doc(k); S[k]={t:Date.now(),v}; persist(); status('Saved on this device');}
+function status(t){const el=$('#status');if(el)el.textContent=t}
+
+/* ---------- path binding ---------- */
+function ref(path){const p=path.split('.');let o=doc(p[0]);for(let i=1;i<p.length-1;i++){if(o[p[i]]==null)o[p[i]]={};o=o[p[i]]}return[o,p[p.length-1],p[0]]}
+function val(path){const p=path.split('.');let o=doc(p[0]);for(let i=1;i<p.length&&o!=null;i++)o=o[p[i]];return o}
+function setv(path,v){const[o,k,d]=ref(path);o[k]=v;save(d)}
+const dk=s=>'d'+s.slice(0,7), dp=s=>dk(s)+'.'+s, day=s=>doc(dk(s))[s]||{};
+
+/* ---------- UI helpers ---------- */
+const card=(label,body,extra='')=>`<section class="card ${extra}">${label?`<h2 class="lab">${label}</h2>`:''}${body}</section>`;
+const bar=(a,b)=>`<div class="bar" role="progressbar" aria-valuenow="${pct(a,b)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct(a,b)}%"></i></div>`;
+function inp(path,type='text',label='',opts,extra=''){const v=val(path)??'';const a=`data-k="${E(path)}" aria-label="${E(label||path)}" ${extra}`;
+ if(type==='check')return`<input type="checkbox" ${a} ${v?'checked':''}>`;
+ if(type==='area')return`<textarea ${a} placeholder="${E(label)}">${E(v)}</textarea>`;
+ if(type==='select'){const o=(opts||[]).map(x=>Array.isArray(x)?x:[x,x]);return`<select ${a}>${o.map(([k,n])=>`<option value="${E(k)}" ${String(k)===String(v)?'selected':''}>${E(n)}</option>`).join('')}</select>`}
+ return`<input type="${type}" ${a} value="${E(v)}" ${type==='number'?'step="any"':''} placeholder="${E(label)}">`}
+const NEW={};
+function table(path,cols,make,addLabel='Add',filter){NEW[path]=make;const rows=(val(path)||[]).map((r,i)=>[r,i]).filter(([r])=>!filter||filter(r));
+ return`<div class="scroll"><table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${rows.map(([r,i])=>`<tr>${cols.map(c=>`<td>${inp(`${path}.${i}.${c[0]}`,c[2],c[1],c[3])}</td>`).join('')}<td><button class="x" data-a="del" data-x="${path}|${i}" aria-label="Remove">×</button></td></tr>`).join('')}</table></div>${rows.length?'':'<p class="mute">Nothing here yet.</p>'}<button data-a="push" data-x="${path}">+ ${addLabel}</button>`}
+const checks=(listPath,donePath)=>(val(listPath)||[]).map(x=>{const d=val(donePath+'.'+x.n);return`<label class="row">${inp(donePath+'.'+x.n,'check',x.n)}<span class="grow ${d?'done':''}">${E(x.n)}</span></label>`}).join('');
+function editList(path,title){return`<details><summary class="mute">Edit ${title}</summary>${table(path,[['n','Item']],()=>({n:'New item'}))}</details>`}
+function ask(html,yes='Confirm'){return new Promise(res=>{const d=$('#dlg');if(!d.showModal){res(confirm(html.replace(/<[^>]+>/g,'')));return}d.innerHTML=`<div>${html}</div><div class="tools"><button data-d="0">Cancel</button><button class="pri" data-d="1">${yes}</button></div>`;d.onclick=e=>{const b=e.target.closest('[data-d]');if(b){d.close();res(b.dataset.d==='1')}};d.oncancel=()=>res(false);d.showModal()})}
+
+/* ---------- shared data (declared BEFORE render/TODAY) ---------- */
+const course=id=>doc('school').courses.find(c=>c.id===id)||{name:'General',color:'#a8843c'};
+const holidays=s=>doc('school').hol.filter(h=>h.date===s);
+const workoutFor=s=>{const g=doc('gym');return g.days[((D(s).getDay()+6)%7-N(g.day1)+7)%7]};
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const tm=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return((h%12)||12)+':'+pad(m)+(h<12?' AM':' PM')};
+
+const DSTAGE=[['Lead',10],['Qualified',25],['Pre-Approved',50],['Under Contract',80],['Won',100],['Lost',0]];
+const prob=d=>d.prob!==''&&d.prob!=null?N(d.prob):(DSTAGE.find(s=>s[0]===d.stage)||[0,0])[1];
+const openDeal=d=>d.stage!=='Won'&&d.stage!=='Lost';
+const person=id=>doc('crmC').list.find(c=>c.id===id);
+function followUps(){return doc('crmA').list.map((a,i)=>[a,i]).filter(([a])=>a.follow&&!a.fdone).sort((a,b)=>a[0].follow.localeCompare(b[0].follow))}
+const followRow=([a,i])=>`<label class="row">${inp(`crmA.list.${i}.fdone`,'check','Follow-up done')}<span class="mute" style="width:52px">${fmt(a.follow)}</span><span class="grow">${E(person(a.contact)?.name||'No contact')}: ${E(a.next||a.note||a.type)}</span></label>`;
+function stamp(d){if(d.stage==='Won'||d.stage==='Lost'){if(!d.closed)d.closed=today()}else d.closed=''}
+
+function schedule(s){const out=[];const sc=doc('school');
+ sc.sessions.filter(x=>x.date===s).forEach(x=>out.push({t:x.time,title:course(x.course).name+(x.title?': '+x.title:''),color:course(x.course).color,kind:'class',key:'class:'+x.id}));
+ sc.exams.filter(x=>x.date===s).forEach(x=>out.push({t:x.time,title:'● Exam: '+(x.name||course(x.course).name),kind:'exam',key:'exam:'+x.id}));
+ (day(s).tasks||[]).forEach((x,i)=>out.push({t:x.t,title:x.title,kind:'task',i,id:x.id,done:x.done}));
+ doc('content').posts.filter(p=>p.date===s).forEach(p=>out.push({t:p.time,title:'▶ '+(p.platform||'Post')+': '+(p.title||'Untitled'),kind:'post',key:'post:'+p.id}));
+ followUps().filter(([a])=>a.follow===s).forEach(([a])=>out.push({t:'',title:'☎ Follow up: '+(person(a.contact)?.name||a.next||a.type),kind:'crm',key:'crm:'+a.id}));
+ return out.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'))}
+function schedRows(s){const list=schedule(s);return list.length?list.map(x=>{const done=x.kind==='task'?x.done:x.key&&day(s).seen?.[x.key];
+ const box=x.kind==='task'?inp(`${dp(s)}.tasks.${x.i}.done`,'check','Done: '+x.title):x.key?inp(`${dp(s)}.seen.${x.key}`,'check','Done: '+x.title):'<span style="width:18px"></span>';
+ return`<div class="row">${box}<span class="mute" style="width:62px">${tm(x.t)}</span>${x.color?`<i class="pip" style="background:${E(x.color)}"></i>`:''}<span class="grow ${done?'done':''}">${E(x.title)}</span>${x.kind==='task'?`<button class="x" data-a="deltask" data-x="${s}|${x.i}" aria-label="Delete task">×</button>`:''}</div>`}).join(''):'<p class="mute">Nothing scheduled.</p>'}
+const addTask=s=>`<form class="row" data-f="task" data-x="${s}"><input name="t" type="time" aria-label="Task time"><input class="grow" name="title" placeholder="Add a task" aria-label="Task title" required><button>Add</button></form>`;
+const ratio=(list,done)=>{const l=list||[];return l.length?l.filter(x=>done?.[x.n]).length/l.length:0};
+function parts(s){const c=doc('cfg'),d=day(s);const sc=schedule(s);
+ return[['Schedule',sc.length?sc.filter(x=>x.kind==='task'?x.done:d.seen?.[x.key]).length/sc.length:0],['Skin & hair',ratio([...c.am,...c.pm].map((x,i)=>({n:(i<c.am.length?'am ':'pm ')+x.n})),Object.fromEntries([...Object.keys(d.am||{}).map(k=>['am '+k,d.am[k]]),...Object.keys(d.pm||{}).map(k=>['pm '+k,d.pm[k]])]))],['Trackers',ratio(c.trackers,d.track)],['Habits',ratio(c.habits,d.habit)]]}
+function trend(fn){const m=monday(UI.date),n=diff(m,UI.date)+1;let a=0,b=0;for(let i=0;i<n;i++){a+=fn(add(m,i));b+=fn(add(m,i-7))}const t=!a&&!b?'Steady':a>b*1.1?'Getting there':a<b*.9?'Slipping':'Steady';return`<span class="tag">${t}</span>`}
+function energyScore(d){const sl=d.sleep?.h?Math.max(0,1-Math.abs(d.sleep.h-8)/4):null;const vals=[[sl,.4],[d.mood?(d.mood-1)/4:null,.3],[d.energy?(d.energy-1)/4:null,.3]].filter(v=>v[0]!=null);return vals.length?Math.round(sum(vals,v=>v[0]*v[1])/sum(vals,v=>v[1])*100):null}
+const liftsDone=s=>Object.values(day(s).wo?.done||{}).some(Boolean)||!!day(s).wo?.start;
+const shiftPay=x=>N(x.pay)||N(x.hours)*(N(x.rate)||N(doc('work').jobs.find(j=>j.name===x.job)?.rate));
+
+const monthEnd=ym=>{const[y,m]=ym.split('-').map(Number);return iso(new Date(y,m,0,12))};
+const months=(a,b)=>{const out=[];let ym=a.slice(0,7);while(ym<=b.slice(0,7)){out.push(ym);ym=add(monthEnd(ym),1).slice(0,7)}return out};
+const dayIn=(ym,d)=>ym+'-'+pad(Math.min(Math.max(1,N(d)),D(monthEnd(ym)).getDate()));
+function payDates(x,a,b){const out=[];if(!x.date)return out;const f=x.freq||'Monthly';
+ if(f==='One-time'){if(x.date>=a&&x.date<=b)out.push(x.date);return out}
+ if(f==='Weekly'||f==='Biweekly'){const st=f==='Weekly'?7:14;let d=x.date;if(d<a)d=add(d,Math.ceil(diff(d,a)/st)*st);for(;d<=b;d=add(d,st))out.push(d);return out}
+ for(const ym of months(a,b)){const ds=[dayIn(ym,x.date.slice(8))];if(f==='Semimonthly')ds.push(dayIn(ym,N(x.date.slice(8))+15>28?N(x.date.slice(8))-15:N(x.date.slice(8))+15));ds.forEach(d=>{if(d>=a&&d<=b&&d>=x.date)out.push(d)})}return out}
+function fixedItems(a,b){const m=doc('money'),out=[];for(const ym of months(a,b)){
+ for(const[list,kind]of[['bills','bill'],['subs','sub'],['debts','debt']])m[list].forEach(x=>{const d=dayIn(ym,x.due);if(d>=a&&d<=b)out.push({date:d,ym,id:x.id,name:x.name,kind,need:x.need!==false,base:N(kind==='debt'?x.min:x.amount),amt:N(m.over[ym]?.[x.id]??(kind==='debt'?x.min:x.amount)),paid:!!m.paid[ym]?.[x.id]})})}
+ m.oneoff.forEach((x,i)=>{if(x.date>=a&&x.date<=b)out.push({date:x.date,name:x.name,kind:'bill',need:true,amt:N(x.amount),paid:x.paid,oi:i})});
+ return out.sort((x,y)=>x.date.localeCompare(y.date))}
+const share=(a,b,fn)=>sum(months(a,b),ym=>{const s=ym+'-01'>a?ym+'-01':a,e=monthEnd(ym)<b?monthEnd(ym):b;return fn(ym)*(diff(s,e)+1)/D(monthEnd(ym)).getDate()});
+const budgetOf=(ym,x)=>N(doc('money').budgets[ym]?.[x.name]??x.budget);
+function summary(a,b){const m=doc('money'),log=m.log.filter(x=>x.date>=a&&x.date<=b),fx=fixedItems(a,b);
+ const L=(t,c)=>sum(log.filter(x=>x.type===t&&(c==null||x.cat===c)),x=>x.amount);
+ const r={incB:sum(m.incomes,x=>payDates(x,a,b).length*N(x.amount)),incA:L('Income')+sum(doc('work').shifts.filter(x=>x.paid&&x.date>=a&&x.date<=b),shiftPay),
+ bills:fx.filter(f=>f.kind==='bill'),subs:fx.filter(f=>f.kind==='sub'),debts:fx.filter(f=>f.kind==='debt'),
+ savB:share(a,b,ym=>sum(m.savings,x=>budgetOf(ym,x))),savA:L('Savings'),varB:share(a,b,ym=>sum(m.vars,x=>budgetOf(ym,x))),varA:L('Expense'),L};
+ r.fixB=sum(fx,f=>f.amt);r.fixA=sum(fx.filter(f=>f.paid),f=>f.amt);r.expB=r.fixB+r.varB;r.expA=r.fixA+r.varA;
+ r.left=Math.max(r.incA,r.incB)-r.fixB-r.savB-r.varA;return r}
+
+function planInfo(){const p=doc('plan90'),start=p.start||'2027-01-01',end=add(start,89),dn=diff(start,UI.date)+1;return{p,start,end,dn,week:Math.min(13,Math.max(1,Math.ceil(dn/7)))}}
+const planDaily=()=>checks('plan90.daily',dp(UI.date)+'.plan');
+
+/* ---------- TODAY ---------- */
+const VERSES=[["I can do all things through Christ which strengtheneth me.","Philippians 4:13"],["Trust in the Lord with all thine heart; and lean not unto thine own understanding.","Proverbs 3:5"],["For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.","2 Timothy 1:7"],["Be strong and of a good courage; be not afraid.","Joshua 1:9"],["Commit thy works unto the Lord, and thy thoughts shall be established.","Proverbs 16:3"],["This is the day which the Lord hath made; we will rejoice and be glad in it.","Psalm 118:24"],["And let us not be weary in well doing: for in due season we shall reap, if we faint not.","Galatians 6:9"],["But they that wait upon the Lord shall renew their strength.","Isaiah 40:31"]];
+const LINES=['Small steps, kept daily, become a different life.','Do the next right thing, then the next.','Discipline is a gift to future you.','Quiet work, loud results.','5 conversations before noon builds a pipeline.','Consistency beats intensity.','Protect your mornings.','Every follow-up is a step toward closing.'];
+let T={len:25,end:0,left:25*60,subj:'Prospecting'}; try{Object.assign(T,JSON.parse(localStorage.getItem(LS+'t'))||{})}catch(e){}
+const tSave=()=>{try{localStorage.setItem(LS+'t',JSON.stringify(T))}catch(e){}};
+const subjects=()=>['Prospecting','Content','Follow-ups','NMLS/CE',...doc('school').courses.map(c=>c.name),'Other'];
+const tLeft=()=>T.end?Math.max(0,Math.round((T.end-Date.now())/1000)):T.left;
+setInterval(()=>{if(!T.end)return;const l=tLeft(),el=$('#clock');if(el)el.textContent=Math.floor(l/60)+':'+pad(l%60);if(!l){T.end=0;T.left=T.len*60;tSave();doc('school').study.push({date:today(),subject:T.subj,min:T.len,note:'Focus timer'});save('school');render()}},500);
+function sleepDial(h){const pt=(hr,r)=>{const a=Math.PI*(1-(hr-3)/9);return[110+r*Math.cos(a),110-r*Math.sin(a)]};
+ const arc=(a,b,col,w=14,r=90)=>{const p=pt(a,r),q=pt(b,r);return`<path d="M${p}A${r} ${r} 0 0 1 ${q}" fill="none" stroke="${col}" stroke-width="${w}"/>`};
+ const[x,y]=pt(h||7.5,90);
+ return`<svg id="dial" viewBox="0 0 220 125" role="slider" tabindex="0" aria-label="Hours slept" aria-valuemin="3" aria-valuemax="12" aria-valuenow="${h||''}" style="width:100%;max-width:280px;display:block;margin:auto;touch-action:none;cursor:pointer">${arc(3,5,'#c9766f')}${arc(5,6,'#d8a86a')}${arc(6,7,'var(--b)')}${arc(7,9,'var(--a)')}${arc(9,12,'var(--b)')}${arc(7,9,'var(--gold)',4,101)}${[3,5,6,7,9,12].map(n=>{const[a,b]=pt(n,73);return`<text x="${a}" y="${b+3}" text-anchor="middle">${n}</text>`}).join('')}<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="var(--gold)" stroke-width="3" opacity="${h?1:.4}"/></svg>`}
+const quality=h=>!h?'Not logged':h<5?'Poor':h<6?'Fair':h<7||h>9?'Good':'Great';
+function TODAY(){const s=UI.date,c=doc('cfg'),d=day(s),dpv=dp(s),wo=workoutFor(s);
+ const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+ const ps=parts(s),all=Math.round(sum(ps,p=>p[1])/4*100);
+ const ell=`<div style="text-align:center"><svg viewBox="0 0 120 112" width="132" role="img" aria-label="${all}% of the day done">${ps.map((p,i)=>`<defs><clipPath id="e${i}"><rect x="0" y="0" width="${p[1]*100+10}" height="120"/></clipPath></defs><ellipse cx="60" cy="${14+i*27}" rx="50" ry="12" fill="none" stroke="var(--gold)"/><ellipse cx="60" cy="${14+i*27}" rx="50" ry="12" fill="var(--a)" opacity=".55" clip-path="url(#e${i})"/><text x="60" y="${17+i*27}" text-anchor="middle" style="fill:var(--ink)">${p[0]}</text>`).join('')}</svg><div class="num">${all}<small>% done</small></div></div>`;
+ const hero=card('',`<div class="hero"><div><p class="greet">${greet}${c.name?', '+E(c.name):''}</p><div class="num" style="font-size:22px">${fmt(s,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div><p class="mute">${LINES[diff('2027-01-01',s)%LINES.length]}</p></div>${ell}</div>`);
+ const strip=`<div class="week">${WD.map((w,i)=>{const x=add(monday(s),i);return`<button data-a="goto" data-x="${x}" class="${x===s?'on':''}">${w}<b>${D(x).getDate()}</b></button>`}).join('')}</div>`;
+ const x1=[];
+ x1.push(card('Top 3 priorities',[0,1,2].map(i=>`<div class="row">${inp(`${dpv}.top.${i}.done`,'check','Priority done')}<span class="grow">${inp(`${dpv}.top.${i}.t`,'text','Priority '+(i+1),null,'style="width:100%"')}</span></div>`).join('')));
+ const pl=planInfo();
+ if(pl.dn>0&&pl.dn<=90){const w=pl.p.weeks[pl.week-1];x1.push(card('90-day MLO plan · week '+pl.week,`<p><b>Mortgage focus:</b> ${E(w.loan)}</p><p><b>Content focus:</b> ${E(w.content)}</p>${planDaily()}<button data-a="tab" data-x="90-Day Plan">Open 90-day plan</button>`))}
+ const l=tLeft();
+ x1.push(card('Focus timer',`<div class="num" id="clock" style="text-align:center;font-size:52px">${Math.floor(l/60)}:${pad(l%60)}</div><div class="tools">${[15,25,45,60].map(m=>`<button data-a="tlen" data-x="${m}" class="${T.len===m?'pri':''}">${m}</button>`).join('')}</div><div class="tools"><select data-a-change="tsubj" aria-label="Subject">${subjects().map(x=>`<option ${x===T.subj?'selected':''}>${E(x)}</option>`).join('')}</select><button class="pri" data-a="tstart">${T.end?'Pause':'Start'}</button><button data-a="treset">Reset</button></div>`));
+ const v=VERSES[diff('2027-01-01',s)%VERSES.length];
+ x1.push(card('Verse of the day',`<p class="rule">${v[0]}</p><p class="mute">${v[1]} (KJV)</p>`));
+ x1.push(card('Schedule',schedRows(s)+addTask(s)));
+ const cf=followUps().filter(([a])=>a.follow<=s);
+ if(cf.length)x1.push(card('CRM follow-ups due',cf.slice(0,6).map(followRow).join('')));
+ const exs=lines(wo?.ex),dn=exs.filter((x,i)=>d.wo?.done?.[i]).length;
+ x1.push(card('Workout of the day'+trend(x=>liftsDone(x)?1:0),`<div class="num" style="font-size:24px">${E(wo?.name)}</div><p class="mute">${dn} of ${exs.length} done</p>${bar(dn,exs.length)}${d.wo?.start?`<p>Started ${E(d.wo.start)}</p><button data-a="tab" data-x="Workout">Open workout</button>`:`<input type="range" class="swipe" min="0" max="100" value="0" data-swipe="1" aria-label="Swipe to start workout"><div class="mute" style="text-align:center;color:var(--gold)">swipe to start →</div>`}`));
+ const m=summary(s.slice(0,7)+'-01',monthEnd(s.slice(0,7)));
+ const due=fixedItems(s,add(s,6)).filter(f=>f.kind!=='savings'&&!f.paid);
+ x1.push(card('Money snapshot',`<div class="num">${money(m.left)} <small>left to spend</small></div><p>${due.length} unpaid in 7 days · ${money(sum(due,f=>f.amt))}</p>`));
+ const x2=[card('Trackers',checks('cfg.trackers',dpv+'.track')+editList('cfg.trackers','trackers'))];
+ const h=N(d.sleep?.h);const wk=[...Array(7)].map((_,i)=>N(day(add(s,-i)).sleep?.h)).filter(Boolean);
+ x2.push(card('Sleep'+trend(x=>N(day(x).sleep?.h)),`${sleepDial(h)}<div style="text-align:center"><div class="num">${h||'–'} <small>hours</small></div><div>${quality(h)}${d.sleep?.bed?` · ${tm(d.sleep.bed)} → ${tm(d.sleep.wake)}`:''}</div></div><details ${d.sleep?.bed?'open':''}><summary class="mute">Exact times</summary><div class="row">Bed ${inp(dpv+'.sleep.bed','time','Bed time')} Wake ${inp(dpv+'.sleep.wake','time','Wake time')}</div></details>${checks('cfg.bed',dpv+'.bed')}${editList('cfg.bed','bedtime habits')}<p class="mute">7-night average: ${wk.length?(sum(wk)/wk.length).toFixed(1)+' h':'–'}</p>`));
+ const ml=N(d.water),f=Math.min(1,ml/N(c.water||1)),wy=130-f*110;
+ x2.push(card('Water'+trend(x=>N(day(x).water)),`<button data-a="water" data-x="250" class="x" aria-label="Add a glass of water" style="display:block;margin:auto"><svg viewBox="0 0 100 140" width="96"><clipPath id="gl"><path d="M12 8H88L78 134H22Z"/></clipPath><g clip-path="url(#gl)"><g transform="translate(0 ${wy})"><path class="wave" fill="var(--b)" opacity=".7" d="M0 6q15-8 30 0t30 0t30 0t30 0t30 0t30 0V140H0Z"/></g></g><path d="M12 8H88L78 134H22Z" fill="none" stroke="var(--gold)" stroke-width="2.5"/></svg></button><div class="num" style="text-align:center">${(ml/250).toFixed(ml%250?1:0)} <small>glasses</small> · ${(ml/1000).toFixed(2)} <small>L</small></div><div class="tools"><button data-a="water" data-x="250">+ glass</button><button data-a="water" data-x="500">+ bottle 0.5 L</button><button data-a="water" data-x="undo">Undo</button></div><div class="row">${[...Array(8)].map((_,i)=>`<i style="flex:1;height:7px;border-radius:5px;background:${f*8>i?'var(--b)':'var(--line)'}"></i>`).join('')}</div><div class="row mute">Daily goal (ml) ${inp('cfg.water','number','Water goal')}</div>`));
+ const rd=N(d.read),wkp=[...Array(7)].reduce((t,_,i)=>t+N(day(add(monday(s),i)).read),0);
+ x2.push(card('Reading'+trend(x=>N(day(x).read)),`<div class="tools"><button data-hold="-1" class="circ" aria-label="One page less">−</button><span class="num" id="pages">${rd}</span><button data-hold="1" class="circ" aria-label="One page more">+</button></div>${bar(rd,c.pages)}<div class="row mute">${rd} pages today · ${wkp} this week · goal ${inp('cfg.pages','number','Page goal')}</div>`));
+ const es=energyScore(d),lab=es==null?['Log mood and energy','Your score appears here.']:es>=70?['Push day','Take on the hardest thing first.']:es>=45?['Steady day','Keep the plan and take real breaks.']:['Go easy today','Do the essentials and get to bed early.'];
+ const pick=(k,names)=>`<div class="tools">${names.map((n,i)=>`<button data-a="set" data-x="${dpv}.${k}|${i+1}" class="${d[k]===i+1?'pri':''}">${n}</button>`).join('')}</div>`;
+ x2.push(card('Mood & energy',`<div class="num">${es??'–'} <small>/ 100 · ${lab[0]}</small></div><p class="mute">${lab[1]}</p>${pick('mood',['Heavy','Low','Okay','Good','Bright'])}<div class="mute" style="text-align:center">Energy</div>${pick('energy',[1,2,3,4,5])}`));
+ const m1=monday(s),hw=c.hotw[m1]||{};
+ const x3=[card('Habit of the week',`${inp(`cfg.hotw.${m1}.habit`,'select','Habit of the week',[['','Pick a habit'],...c.habits.map(x=>x.n)])}<div class="week" style="margin:10px 0">${WD.map((w,i)=>`<button class="circ ${hw.days?.[i]?'on':''}" data-a="toggle" data-x="cfg.hotw.${m1}.days.${i}" aria-pressed="${!!hw.days?.[i]}">${w[0]}</button>`).join('')}</div>`)];
+ x3.push(card('Skin & hair',`<b>Morning</b>${checks('cfg.am',dpv+'.am')}<b>Evening</b>${checks('cfg.pm',dpv+'.pm')}<button data-a="tab" data-x="Skin & hair">Edit routines</button>`));
+ x3.push(card('Habits',c.habits.map(x=>`<label class="row">${inp(`${dpv}.habit.${x.n}`,'check',x.n)}<span class="grow">${E(x.n)}</span><span aria-label="Last 7 days">${[...Array(7)].map((_,i)=>`<i class="pip" style="background:${day(add(s,i-6)).habit?.[x.n]?'var(--gold)':'var(--line)'}"></i>`).join('')}</span></label>`).join('')+editList('cfg.habits','habits')));
+ const p30=doc('content').plan30||[],p30done=p30.filter(p=>p.status==='Posted').length;
+ x3.push(card('30-day content sprint',`<div class="num">${p30done} <small>of ${p30.length} posted</small></div>${bar(p30done,p30.length)}<button data-a="tab" data-x="Content" style="margin-top:8px">Open 30-day planner</button>`));
+ return hero+quickCard()+strip+`<div class="cols"><div class="col">${x1.join('')}</div><div class="col">${x2.join('')}</div><div class="col">${x3.join('')}</div></div>`}
+
+/* ---------- 90-DAY NEW MLO PLAN ---------- */
+function PLAN(){const{p,start,end,dn,week}=planInfo();
+ const inR=d=>d&&d>=start&&d<=end;
+ const auto={
+   closed:doc('crmD').list.filter(d=>d.stage==='Won'&&inR(d.closed)).length,
+   videos:doc('content').posts.filter(x=>x.status==='Posted'&&inR(x.date)).length+(doc('content').plan30||[]).filter(x=>x.status==='Posted').length
+ };
+ const now=k=>k in auto?auto[k]:sum(Object.values(p.log||{}),w=>w[k]);
+ const where=dn<1?`Starts ${fmt(start)}`:dn>90?'Plan complete':`Day ${dn} of 90 · Week ${week}`;
+ return card('New MLO 90-Day Action Plan',`<div class="num">${where}</div><p class="mute">${fmt(start)} to ${fmt(end)} · Actionable weekly execution from launch to closing.</p>${bar(Math.max(0,dn),90)}<div class="row mute">Start date ${inp('plan90.start','date','Plan start date')}</div>`)
+ +card('90-Day KPI Scoreboard',METRICS.map(([k,n])=>`<div class="row"><span style="width:200px">${n}</span><span class="grow">${bar(now(k),p.target?.[k]||1)}</span><b>${now(k)}</b> of ${inp('plan90.target.'+k,'number','Target: '+n)}</div>`).join('')+'<p class="mute">Closed loans sync from CRM deals marked <b>Won</b>. Videos sync from your Content board & 30-day planner marked <b>Posted</b>. Log all other KPIs inside each week below.</p>')
+ +`<div class="two">${card('Daily non-negotiables · '+fmt(UI.date),planDaily()+editList('plan90.daily','daily actions'))}${card('Compliance reminder',`<ul><li>Get company compliance approval before publishing ads</li><li>Display your NMLS ID & required disclosures</li><li>No rate, payment, or approval promises without required terms</li><li>Written permission required before sharing client stories</li></ul>`)}</div>`
+ +PHASES.map((t,ph)=>`<h2 class="lab" style="margin-top:18px">${t}</h2><div class="grid">${(p.weeks||[]).map((w,i)=>[w,i]).filter(([,i])=>Math.min(2,Math.floor(i*7/30))===ph).map(([w,i])=>{const a=add(start,i*7),b=i===12?end:add(a,6);
+  const steps=(w.steps||[]).map((st,si)=>`<label class="row" style="font-size:13px">${inp(`plan90.stepDone.${i}_${si}`,'check',st)}<span class="grow ${p.stepDone?.[`${i}_${si}`]?'done':''}">${E(st)}</span></label>`).join('');
+  return card(`Week ${i+1} · ${fmt(a)} – ${fmt(b)}${dn>0&&dn<=90&&week===i+1?' · NOW':''}`,
+    `<div class="row">${inp(`plan90.done.${i}loan`,'check','Mortgage goal done')}<b>Mortgage Goal</b></div>${inp(`plan90.weeks.${i}.loan`,'area','Mortgage goal')}
+     <div style="margin:6px 0"><b style="font-size:12px;color:var(--gold)">Action Steps:</b>${steps}</div>
+     <div class="row">${inp(`plan90.done.${i}content`,'check','Content goal done')}<b>Content Goal</b></div>${inp(`plan90.weeks.${i}.content`,'area','Content goal')}
+     <details><summary class="mute">Log Week ${i+1} numbers</summary>${METRICS.filter(m=>m[0]!=='closed'&&m[0]!=='videos').map(([k,n])=>`<div class="row"><span class="grow">${n}</span>${inp(`plan90.log.${i}.${k}`,'number',n+' week '+(i+1))}</div>`).join('')}</details>`)}).join('')}</div>`).join('')}
+
+/* ---------- CONTENT TAB (WITH 30-DAY PLANNER) ---------- */
+const STAGES=['Idea','Scripted','Filmed','Edited','Scheduled','Posted'];
+function CONTENT(){const c=doc('content'),sub=UI.csub||'30-Day Planner',sel=c.posts.findIndex(p=>p.id===UI.post),m=monday(UI.date),wk=c.posts.filter(p=>p.date>=m&&p.date<=add(m,6));
+ let out=`<div class="sub">${['30-Day Planner','Board','Links & Products'].map(v=>`<button data-a="csub" data-x="${v}" class="${sub===v?'on':''}">${v}</button>`).join('')}</div>`;
+ if(sub==='30-Day Planner'){
+   const list=c.plan30||[];
+   const posted=list.filter(x=>x.status==='Posted').length;
+   const filmed=list.filter(x=>['Filmed','Edited','Scheduled','Posted'].includes(x.status)).length;
+   out+=card('30-Day MLO Content Sprint',`<div class="hero"><div><div class="num">${posted} <small>of ${list.length} posted</small></div><p class="mute">${filmed} filmed or further · Tap "→ Board" to schedule a date & write out the script.</p></div><div style="min-width:180px">${bar(posted,list.length)}</div></div>`);
+   out+=card('Daily Prompts (Days 1–30)',`<div class="scroll"><table><tr><th>Day</th><th>Pillar</th><th>Hook / Idea</th><th>Format</th><th>Status</th><th>Notes / Angle</th><th></th></tr>${list.map((p,i)=>`<tr><td><b>${p.day}</b></td><td><span class="pill">${E(p.pillar)}</span></td><td class="wrapcell">${inp(`content.plan30.${i}.hook`,'text','Hook',null,'style="width:100%"')}</td><td>${inp(`content.plan30.${i}.platform`,'select','Platform',['TikTok/Reels','Carousel/IG','Stories/TT','LinkedIn/IG','YouTube'])}</td><td>${inp(`content.plan30.${i}.status`,'select','Status',STAGES)}</td><td class="wrapcell">${inp(`content.plan30.${i}.notes`,'text','Notes',null,'style="width:100%"')}</td><td><button data-a="toboard" data-x="${i}" title="Send to Content Board">→ Board</button></td></tr>`).join('')}</table></div>`);
+   return out;
+ }
+ if(sub==='Board'){
+   const board=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr))">${STAGES.map(s=>card(s,c.posts.map((p,i)=>[p,i]).filter(([p])=>p.status===s).map(([p,i])=>`<div style="margin-bottom:10px"><button data-a="post" data-x="${p.id}">${E(p.title||'Untitled')}</button><div class="mute">${E(p.platform)} ${p.date?fmt(p.date):''}</div>${inp(`content.posts.${i}.status`,'select','Stage',STAGES)}</div>`).join('')||'<p class="mute">—</p>')).join('')}</div>`;
+   let detail='';if(sel>=0){const p=`content.posts.${sel}.`;detail=card('Post details',`<div class="row">${inp(p+'title','text','Title')}${inp(p+'platform','select','Platform',['TikTok','Instagram','YouTube','LinkedIn','Other'])}${inp(p+'date','date','Date')}${inp(p+'time','time','Time')}${inp(p+'status','select','Stage',STAGES)}</div>${['hook','caption','thumb','notes'].map(k=>`<div class="mute">${{hook:'Hook',caption:'Caption',thumb:'Thumbnail text',notes:'Notes'}[k]}</div>${inp(p+k,'area',k)}`).join('')}<div class="tools"><button data-a="post" data-x="">Close</button><button data-a="del" data-x="content.posts|${sel}">Delete post</button></div>`)}
+   NEW['content.posts']=()=>({id:uid(),title:'New video',status:'Idea',platform:'TikTok',date:UI.date,time:'',hook:'',caption:'',thumb:'',notes:''});
+   return out+`<button class="pri" data-a="push" data-x="content.posts">+ Add a post</button>`+detail+board+card('Scheduled this week',wk.map(p=>`<div class="row"><button data-a="post" data-x="${p.id}">${fmt(p.date)}</button><span class="grow">${E(p.title)}</span><span class="mute">${p.status}</span></div>`).join('')||'<p class="mute">Nothing scheduled this week yet.</p>');
+ }
+ return out+`<div class="two">${card('My links',table('content.links',[['name','Link name'],['url','https:// link']],()=>({name:'',url:''}))+c.links.filter(l=>/^https:\/\//.test(l.url)).map(l=>`<div><a href="${E(l.url)}" target="_blank" rel="noopener">Open ${E(l.name)}</a></div>`).join(''))}${card('Product / resource links',table('content.products',[['name','Item'],['url','https:// link']],()=>({name:'',url:''})))}</div>`+card('Raw ideas scratchpad',inp('content.ideas','area','Brain-dump hooks, questions from clients, etc.',null,'style="min-height:140px"'));
+}
+
+/* ---------- WEEK / CALENDAR / WORKOUT / SKIN / NOTEBOOK / MONEY / GOALS / CRM / RULES ---------- */
+const WEEK=()=>`<div class="grid">${[...Array(7)].map((_,i)=>{const s=add(monday(UI.date),i),l=schedule(s);return`<section class="card"><button data-a="open" data-x="${s}" style="width:100%">${WD[i]} ${fmt(s)}</button><h2 class="lab" style="margin-top:10px">${E(workoutFor(s)?.name)}</h2>${holidays(s).map(h=>`<p>✦ ${E(h.name)}</p>`).join('')}${l.map(x=>`<div class="${x.done?'done':''}">${tm(x.t)} ${E(x.title)}</div>`).join('')||'<p class="mute">Open day</p>'}</section>`}).join('')}</div>`;
+function CALENDAR(){const ym=UI.date.slice(0,7),first=ym+'-01',pre=(D(first).getDay()+6)%7,n=D(monthEnd(ym)).getDate(),sc=doc('school');const hi=[];
+ let cells=WD.map(w=>`<div class="mute" style="text-align:center">${w}</div>`).join('')+'<div></div>'.repeat(pre);
+ for(let i=1;i<=n;i++){const s=ym+'-'+pad(i),h=holidays(s),ex=sc.exams.filter(e=>e.date===s);h.forEach(x=>hi.push([s,'✦ '+x.name]));ex.forEach(x=>hi.push([s,'● '+(x.name||course(x.course).name)]));
+  cells+=`<button data-a="open" data-x="${s}" class="${h.length?'hol':''} ${ex.length?'exam':''}"><span>${i}${h.length?' ✦':''}${ex.length?' ●':''}</span><span>${sc.sessions.filter(x=>x.date===s).map(x=>`<i class="pip" style="background:${E(course(x.course).color)}"></i>`).join('')}</span></button>`}
+ return card(MON[N(ym.slice(5))-1]+' 2027',`<div class="cal">${cells}</div>`)+card("This month's highlights",hi.map(([s,t])=>`<div class="row"><span class="mute" style="width:52px">${fmt(s)}</span>${E(t)}</div>`).join('')||'<p class="mute">No highlights.</p>')}
+function spark(a){if(a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;return`<svg viewBox="0 0 80 24" width="80" aria-hidden="true"><polyline fill="none" stroke="var(--gold)" stroke-width="2" points="${a.map((v,i)=>`${i*78/(a.length-1)+1},${22-(v-mn)/r*20}`)}"/></svg>`}
+const liftName=l=>l.split('|')[0].trim().replace(/\./g,' ');
+function WORKOUT(){const g=doc('gym'),s=UI.date,cur=workoutFor(s);
+ const rows=lines(cur.ex).map((l,i)=>{const n=liftName(l),h=g.lifts[n]||[],prev=h.filter(x=>x.date<s).pop(),mx=Math.max(0,...h.map(x=>x.w));
+  return`<div class="row">${inp(`${dp(s)}.wo.done.${i}`,'check',n)}<span class="grow"><b>${E(n)}</b> <span class="mute">${E(l.split('|')[1]||'')}<br>last ${prev?prev.w:'–'} · max ${mx||'–'}</span></span><input type="number" data-lift="${E(n)}" value="${h.find(x=>x.date===s)?.w??''}" placeholder="lb" aria-label="Weight for ${E(n)}"></div>`}).join('');
+ const names=Object.keys(g.lifts).filter(n=>g.lifts[n].length);
+ return card(fmt(s,{weekday:'long'})+' · '+E(cur.name),`<b>Warm-up</b>${lines(cur.warm).map((w,i)=>`<label class="row">${inp(`${dp(s)}.wo.warm.${i}`,'check',w)}${E(w)}</label>`).join('')}<b>Exercises</b>${rows||'<p class="mute">Rest day.</p>'}<b>Finishers</b>${lines(cur.fin).map((w,i)=>`<label class="row">${inp(`${dp(s)}.wo.fin.${i}`,'check',w)}${E(w)}</label>`).join('')}`)
+ +`<div class="two">${card('Your maxes',names.map(n=>`<div class="row"><span class="grow">${E(n)}</span><b>${Math.max(...g.lifts[n].map(x=>x.w))} lb</b></div>`).join('')||'<p class="mute">Log a weight to start.</p>')}${card('Lift progress',names.map(n=>`<div class="row"><span class="grow">${E(n)}</span>${spark(g.lifts[n].map(x=>x.w))}${g.lifts[n].at(-1).w}</div>`).join('')||'<p class="mute">No history yet.</p>')}</div>`
+ +card('Edit my split',`<div class="row">Day 1 falls on ${inp('gym.day1','select','Day 1 weekday',WD.map((w,i)=>[i,w]))}</div><div class="grid">${g.days.map((x,i)=>`<div><b>Day ${i+1}</b> ${inp(`gym.days.${i}.name`,'text','Day name')}<div class="mute">Warm-up</div>${inp(`gym.days.${i}.warm`,'area','Warm-up')}<div class="mute">Exercises</div>${inp(`gym.days.${i}.ex`,'area','Exercises')}<div class="mute">Finishers</div>${inp(`gym.days.${i}.fin`,'area','Finishers')}</div>`).join('')}</div>`)}
+const SKIN=()=>`<div class="grid">${[['am','Morning routine'],['pm','Evening routine'],['hair','Hair day routine']].map(([k,t])=>card(t,checks('cfg.'+k,dp(UI.date)+'.'+k)+editList('cfg.'+k,'steps'))).join('')}</div>`;
+function NOTEBOOK(){const past=Object.keys(S).filter(k=>/^d\d{4}-/.test(k)).flatMap(k=>Object.entries(S[k].v)).filter(([,v])=>v.journal).sort((a,b)=>b[0].localeCompare(a[0]));
+ return card('Journal · '+fmt(UI.date,{month:'long',day:'numeric'}),inp(dp(UI.date)+'.journal','area','Write freely…',null,'style="min-height:320px"'))+card('Past entries',past.map(([s,v])=>`<div class="row"><button data-a="goto" data-x="${s}">${fmt(s)}</button><span class="grow mute">${E(v.journal.slice(0,110))}</span></div>`).join('')||'<p class="mute">Your entries will list here.</p>')}
+function MONEY(){const m=doc('money'),ym=UI.date.slice(0,7),subs=['Month','Bills','Log','Savings','Debt','Setup'];
+ let out=`<div class="sub">${subs.map(x=>`<button data-a="sub" data-x="${x}" class="${UI.sub===x?'on':''}">${x}</button>`).join('')}</div>`;const sub=UI.sub;
+ if(sub==='Month'){const r=summary(ym+'-01',monthEnd(ym));out+=card(MON[N(ym.slice(5))-1]+' Summary',`<div class="row"><div class="grow"><div class="num">${money(r.left)}</div>left to spend</div><div class="grow"><div class="num">${money(r.incA)}</div>income actual</div><div class="grow"><div class="num">${money(r.expA)}</div>spent actual</div></div>`)}
+ if(sub==='Bills'){const l=fixedItems(ym+'-01',monthEnd(ym));out+=card('Bill calendar',l.length?`<div class="scroll"><table><tr><th>Paid</th><th>Due</th><th>Name</th><th>Amount</th></tr>${l.map(f=>`<tr><td>${f.oi!=null?inp(`money.oneoff.${f.oi}.paid`,'check','Paid'):inp(`money.paid.${f.ym}.${f.id}`,'check','Paid')}</td><td>${fmt(f.date)}</td><td>${E(f.name)}</td><td>${money(f.amt)}</td></tr>`).join('')}</table></div>`:'<p class="mute">Add bills under Setup.</p>')}
+ if(sub==='Log'){const cats={Expense:m.vars,Savings:m.savings,Income:m.incomes};const opts=Object.entries(cats).map(([t,l])=>`<optgroup label="${t}">${l.map(x=>`<option value="${t}|${E(x.name)}">${E(x.name)}</option>`).join('')}<option value="${t}|Other">Other ${t.toLowerCase()}</option></optgroup>`).join('');
+  out+=card('Quick entry',`<form class="row" data-f="log"><input type="date" name="date" value="${UI.date}"><select name="c">${opts}</select><input type="number" step="any" name="amount" placeholder="Amount" required><input name="note" placeholder="Note"><button class="pri">Add</button></form>`)
+  +card('Entries this month',table('money.log',[['date','Date','date'],['type','Type','select',['Expense','Savings','Income']],['cat','Category'],['amount','Amount','number'],['note','Note']],()=>({date:UI.date,type:'Expense',cat:'Other',amount:0,note:''}),'Add',x=>x.date.startsWith(ym)))}
+ if(sub==='Savings')out+=`<div class="grid">${m.savings.map((x,i)=>{const have=N(x.saved)+sum(m.log.filter(l=>l.type==='Savings'&&l.cat===x.name),l=>l.amount);return card(E(x.name),`<div class="row">Goal ${inp(`money.savings.${i}.goal`,'number','Goal')}</div><div class="row">Saved ${inp(`money.savings.${i}.saved`,'number','Saved')}</div>${bar(have,x.goal)}<p>${money(have)} saved</p>`)}).join('')}</div>`;
+ if(sub==='Debt')out+=card('Debts',table('money.debts',[['name','Debt'],['bal','Balance','number'],['apr','APR %','number'],['min','Minimum','number'],['due','Due day','number']],()=>({id:uid(),name:'',bal:0,apr:0,min:0,due:1})));
+ if(sub==='Setup'){const need=['need','Need','check'];out+=card('Income sources',table('money.incomes',[['name','Name'],['amount','Per pay','number'],['date','A pay date','date'],['freq','How often','select',['Weekly','Biweekly','Semimonthly','Monthly','One-time']]],()=>({name:'Paycheck',amount:0,date:UI.date,freq:'Biweekly'})))
+  +card('Savings',table('money.savings',[['name','Name'],['budget','Monthly budget','number']],()=>({id:uid(),name:'New goal',budget:0})))
+  +card('Bills',table('money.bills',[['name','Bill'],['due','Due day','number'],['amount','Amount','number'],need],()=>({id:uid(),name:'',due:1,amount:0,need:true})))
+  +card('Variable categories',table('money.vars',[['name','Name'],['budget','Monthly budget','number'],need],()=>({name:'New category',budget:0,need:false})))}
+ return out}
+const AREAS=['Business','Body','Mind','Money','Faith','Content','People','Rest'],COL=['#c4768a','#c0643f','#8aa58a','#a8843c','#7a5ea8','#2e8482','#c98f5a','#4a6a99'];
+function wheel(ym){const sc=doc('goals').wheel[ym]||{};const p=(a,r)=>[160+r*Math.cos(a),160+r*Math.sin(a)];let o='';
+ AREAS.forEach((n,i)=>{const a=i*Math.PI/4-Math.PI/2,b=a+Math.PI/4;for(let k=1;k<=10;k++){const r=30+k*10,q=r-10;o+=`<path data-a="set" data-x="goals.wheel.${ym}.${n}|${k}" d="M${p(a,q)}L${p(a,r)}A${r} ${r} 0 0 1 ${p(b,r)}L${p(b,q)}A${q} ${q} 0 0 0 ${p(a,q)}Z" fill="${COL[i]}" fill-opacity="${k<=N(sc[n])?.85:.12}" stroke="var(--line)" style="cursor:pointer"><title>${n} ${k}</title></path>`}const[x,y]=p(a+Math.PI/8,143);o+=`<text x="${x}" y="${y}" text-anchor="middle">${n}</text>`});
+ const v=AREAS.map(n=>N(sc[n])).filter(Boolean);return`<svg viewBox="0 0 320 320" style="width:100%;max-width:420px;display:block;margin:auto" role="group" aria-label="Life wheel">${o}<text x="160" y="165" text-anchor="middle" style="font:300 20px Fraunces,serif;fill:var(--ink)">${v.length?(sum(v)/v.length).toFixed(1):'–'}</text></svg>`}
+function goalNow(g){if(g.link==='Closed loans (CRM)')return doc('crmD').list.filter(d=>d.stage==='Won').length;if(g.link==='Total savings')return sum(doc('money').savings,x=>x.saved)+sum(doc('money').log.filter(x=>x.type==='Savings'),x=>x.amount);return N(g.current)}
+function GOALS(){const g=doc('goals'),ym=UI.date.slice(0,7);
+ return card('Life wheel · '+MON[N(ym.slice(5))-1],`${wheel(ym)}<p class="mute" style="text-align:center">Tap a ring to score each area.</p>`)
+ +`<div class="grid">${g.list.map((x,i)=>{const p=`goals.list.${i}.`,now=goalNow(x);return card(E(x.cat),`<div class="row">${inp(p+'name','text','Goal',null,'style="width:100%"')}</div><div class="row">${inp(p+'cat','select','Category',AREAS)}${inp(p+'link','select','Auto-update from',[['','Track by hand'],'Closed loans (CRM)','Total savings'])}</div><div class="row">Now ${x.link?`<b>${now}</b>`:inp(p+'current','number','Current')} of ${inp(p+'target','number','Target')} ${inp(p+'unit','text','Unit',null,'size="6"')}</div>${bar(now,x.target)}<div class="row">Due ${inp(p+'due','date','Due date')}</div><button class="x" data-a="del" data-x="goals.list|${i}">Remove goal</button>`)}).join('')}</div>`
+ +(NEW['goals.list']=()=>({id:uid(),name:'New goal',cat:'Business',target:1,unit:'',due:'2027-12-31',current:0,link:''}),'<button data-a="push" data-x="goals.list">+ Add goal</button>')}
+function CRM(){const C=doc('crmC').list,Dl=doc('crmD').list,Ac=doc('crmA').list,ym=UI.date.slice(0,7),view=UI.crm||'Dashboard';
+ const people=[['','No contact'],...C.map(c=>[c.id,c.name+(c.company?' · '+c.company:'')])];
+ const open=Dl.filter(openDeal),won=Dl.filter(d=>d.stage==='Won'),wonM=won.filter(d=>(d.closed||'').startsWith(ym));
+ const val_=l=>sum(l,d=>d.value),fu=followUps();
+ let out=`<div class="sub">${['Dashboard','Pipeline','Contacts','Deals','Activities'].map(v=>`<button data-a="crm" data-x="${v}" class="${view===v?'on':''}">${v}</button>`).join('')}</div>`;
+ NEW['crmD.list']=()=>({id:uid(),title:'New borrower',contact:'',value:300000,stage:'Lead',prob:'',close:UI.date,source:'',commission:'',closed:''});
+ if(view==='Dashboard')out+=card('Sales Pipeline · '+MON[N(ym.slice(5))-1],`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${[['Open volume',money(val_(open))],['Weighted',money(Math.round(sum(open,d=>N(d.value)*prob(d)/100)))],['Closed this mo',money(val_(wonM))],['Closed loans',won.length]].map(([k,v])=>`<div><div class="num" style="font-size:26px">${v}</div>${k}</div>`).join('')}</div>`)+card('Follow-ups due',fu.map(followRow).join('')||'<p class="mute">Nothing due.</p>');
+ if(view==='Pipeline')out+=`<button class="pri" data-a="push" data-x="crmD.list">+ New loan/deal</button><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">${DSTAGE.map(([s])=>{const l=Dl.map((d,i)=>[d,i]).filter(([d])=>d.stage===s);return card(s,`<p><b>${money(val_(l.map(x=>x[0])))}</b></p>${l.map(([d,i])=>`<div style="margin-bottom:12px"><b>${E(d.title)}</b><div class="mute">${E(person(d.contact)?.name||'')} ${money(N(d.value))}</div>${inp(`crmD.list.${i}.stage`,'select','Stage',DSTAGE.map(x=>x[0]))}</div>`).join('')}`)}).join('')}</div>`;
+ if(view==='Deals')out+=card('All loans & deals',table('crmD.list',[['title','Borrower / Deal'],['contact','Contact','select',people],['value','Loan amt','number'],['stage','Stage','select',DSTAGE.map(x=>x[0])],['close','Est. close','date'],['closed','Closed on','date'],['source','Source']],NEW['crmD.list'],'Add deal'));
+ if(view==='Contacts')out+=card('Contacts · '+C.length,table('crmC.list',[['name','Name'],['company','Company / Brokerage'],['role','Role'],['email','Email','email'],['phone','Phone','tel'],['status','Status','select',['Lead','Realtor Partner','Pre-Approved','Closed Client','Past Contact']],['notes','Notes']],()=>({id:uid(),name:'',company:'',role:'',email:'',phone:'',status:'Lead',notes:''}),'Add contact'));
+ if(view==='Activities')out+=card('Follow-ups',fu.map(followRow).join('')||'<p class="mute">No open follow-ups.</p>')+card('Activity log',table('crmA.list',[['date','Date','date'],['type','Type','select',['Call','Email','Text','Coffee/Meeting','Note']],['contact','Contact','select',people],['note','What happened'],['next','Next step'],['follow','Follow up on','date'],['fdone','Done','check']],()=>({id:uid(),date:UI.date,type:'Call',contact:'',note:'',next:'',follow:'',fdone:false}),'Log activity'));
+ return out}
+function RULES(){const c=doc('cfg');
+ return card('My rules',c.rules.map(r=>`<p class="rule">${E(r.t)}</p>`).join('')+`<details><summary class="mute">Edit rules</summary>${table('cfg.rules',[['t','Rule']],()=>({t:''}))}</details>`)
+ +card('Settings',`<div class="row">My name ${inp('cfg.name','text','Your name')}</div><div class="row">Planner name ${inp('cfg.planner','text','Planner name')}</div><button data-a="nophoto">Remove photos</button>`)
+ +card('Backup & Restore',`<div class="tools"><button data-a="backup">Create backup</button><button data-a="restore">Restore from text</button></div><textarea id="bk" aria-label="Backup text" placeholder="Backup JSON appears here."></textarea><p class="mute" id="bkmsg"></p>`)}
+
+const QUICK={water:'+ Water',expense:'Add expense',plan:'90-Day Plan',content:'30-Day Content',contact:'New contact',deal:'New loan/deal',journal:'Journal'};
+function quickCard(){return card('Quick actions',`<div class="tools">${Object.entries(QUICK).map(([k,v])=>`<button class="pri" data-a="quick" data-x="${k}">${v}</button>`).join('')}</div>`)}
+
+const TABS={Today:TODAY,'90-Day Plan':PLAN,Content:CONTENT,CRM:CRM,Week:WEEK,Calendar:CALENDAR,Workout:WORKOUT,'Skin & hair':SKIN,Notebook:NOTEBOOK,Money:MONEY,Goals:GOALS,'Rules / Settings':RULES};
+const autoSeason=()=>['winter','winter','spring','spring','spring','summer','summer','summer','fall','fall','fall','winter'][D(UI.date).getMonth()];
+const ICON={spring:'<circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="6" r="3.2"/><circle cx="17.7" cy="10.2" r="3.2"/><circle cx="15.5" cy="17" r="3.2"/><circle cx="8.5" cy="17" r="3.2"/><circle cx="6.3" cy="10.2" r="3.2"/>',summer:'<circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3"/>',fall:'<path d="M5 19C3 9 10 3 21 3c0 11-6 18-16 16zm0 0L3 22M7 17l9-9"/>',winter:'<path d="M12 2v20M3 7l18 10M3 17L21 7M9 3l3 3 3-3M9 21l3-3 3 3"/>'};
+function render(){
+ try{
+  const c=doc('cfg'),season=c.season==='auto'?autoSeason():c.season,mode=c.mode||(season==='fall'?'dark':'light');
+  document.documentElement.dataset.season=season;document.documentElement.dataset.mode=mode;document.documentElement.style.colorScheme=mode;
+  $('#title').innerHTML=`${E(c.planner||'My 2027 OS')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${ICON[season]||ICON.spring}</svg>`;
+  const ph=doc('photos');$('#photos').innerHTML=['a','b'].map((k,i)=>`<label title="Upload photo ${i+1}">${/^data:image\//.test(ph[k])?`<img src="${E(ph[k])}" alt="Profile photo ${i+1}">`:'✦'}<input class="sr" type="file" accept="image/*" data-file="${k}" aria-label="Upload profile photo ${i+1}"></label>`).join('');
+  $('#tools').innerHTML=`<button data-a="set" data-x="cfg.season|auto" class="${c.season==='auto'?'pri':''}">Auto</button>`+[['spring','#c4768a'],['summer','#c0643f'],['fall','#8b4a22'],['winter','#27456e']].map(([s,col])=>`<button class="dot ${season===s?'on':''}" style="background:${col}" data-a="set" data-x="cfg.season|${s}" aria-label="${s} theme"></button>`).join('')+`<button data-a="set" data-x="cfg.mode|${mode==='dark'?'light':'dark'}">${mode==='dark'?'Light':'Dark'}</button>`;
+  $('#nav').innerHTML=Object.keys(TABS).map(t=>`<button data-a="tab" data-x="${t}" class="${UI.tab===t?'on':''}">${t}</button>`).join('');
+  const unit=['Calendar','Money','Goals','CRM'].includes(UI.tab)?'month':['Week'].includes(UI.tab)?'week':'day';
+  $('#dates').innerHTML=`<button data-a="step" data-x="-1|${unit}" aria-label="Previous">‹</button><input type="date" data-ui="date" value="${UI.date}" min="2027-01-01" max="2027-12-31"><button data-a="step" data-x="1|${unit}" aria-label="Next">›</button><button data-a="now">Today</button>`;
+  $('#main').innerHTML=(TABS[UI.tab]||TODAY)();
+  try{sessionStorage.setItem(LS+'ui',JSON.stringify(UI))}catch(e){}
+ }catch(err){
+  $('#main').innerHTML=`<div class="errbox">Render error: ${E(err.message||String(err))}</div>`;
+ }
+}
+
+const split=x=>x.split('|');
+const A={
+ tab:x=>{UI.tab=x;render();scrollTo(0,0)},goto:x=>{UI.date=x;render()},open:x=>{UI.date=x;UI.tab='Today';render();scrollTo(0,0)},sub:x=>{UI.sub=x;render()},csub:x=>{UI.csub=x;render()},post:x=>{UI.post=x;render()},
+ quick:x=>{if(x==='water')A.water('250');else if(x==='expense'){UI.tab='Money';UI.sub='Log';render()}else if(x==='plan'){UI.tab='90-Day Plan';render()}else if(x==='content'){UI.tab='Content';UI.csub='30-Day Planner';render()}else if(x==='contact'){UI.tab='CRM';UI.crm='Contacts';render()}else if(x==='deal'){UI.tab='CRM';UI.crm='Pipeline';render()}else if(x==='journal'){UI.tab='Notebook';render()}},
+ toboard:x=>{const item=doc('content').plan30[+x];if(!item)return;doc('content').posts.push({id:uid(),title:`Day ${item.day}: ${item.hook}`,status:item.status||'Idea',platform:item.platform||'TikTok',date:UI.date,time:'',hook:item.hook,caption:'',thumb:'',notes:item.notes});save('content');UI.csub='Board';UI.post=doc('content').posts.at(-1).id;render()},
+ now:()=>{UI.date=inYear(today());render()},
+ step:x=>{const[n,u]=split(x);if(u==='month'){const m=Math.min(12,Math.max(1,N(UI.date.slice(5,7))+ +n));UI.date=dayIn('2027-'+pad(m),UI.date.slice(8))}else UI.date=inYear(add(UI.date,n*(u==='week'?7:1)));render()},
+ push:x=>{const[o,k,d]=ref(x);(o[k]||(o[k]=[])).push(NEW[x]());save(d);if(x==='content.posts')UI.post=o[k].at(-1).id;render()},
+ del:async x=>{const[p,i]=split(x);if(!await ask('<p>Remove this item?</p>','Remove'))return;const[o,k,d]=ref(p);o[k].splice(+i,1);save(d);render()},
+ set:x=>{const[p,v]=split(x);setv(p,/^\d+$/.test(v)?+v:v);render()},toggle:x=>{setv(x,!val(x));render()},
+ water:x=>{const s=UI.date,p=dp(s),hist=val(p+'.wlog')||[];if(x==='undo'){const l=hist.pop();if(l)setv(p+'.water',Math.max(0,N(day(s).water)-l))}else{hist.push(+x);setv(p+'.water',N(day(s).water)+ +x)}setv(p+'.wlog',hist);render()},
+ tlen:x=>{T={...T,len:+x,left:x*60,end:0};tSave();render()},tstart:()=>{if(T.end){T.left=tLeft();T.end=0}else T.end=Date.now()+T.left*1000;tSave();render()},treset:()=>{T.end=0;T.left=T.len*60;tSave();render()},
+ deltask:async x=>{const[s,i]=split(x);doc(dk(s))[s].tasks.splice(+i,1);save(dk(s));render()},
+ crm:x=>{UI.crm=x;render()},
+ nophoto:async()=>{if(await ask('<p>Remove both photos?</p>','Remove')){setv('photos.a','');setv('photos.b','');render()}},
+ backup:()=>{const b=$('#bk');b.value=JSON.stringify({planner:2027,data:Object.fromEntries(Object.entries(S).map(([k,v])=>[k,v.v]))});b.select();$('#bkmsg').textContent='Copy this JSON somewhere safe.'},
+ restore:async()=>{try{const j=JSON.parse($('#bk').value);if(!j.data)throw 0;if(!await ask('<p>Replace your planner data?</p>','Restore'))return;for(const[k,v]of Object.entries(j.data)){S[k]={t:Date.now(),v};delete fresh[k]}persist();render()}catch(e){$('#bkmsg').textContent='Invalid backup JSON.'}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b.dataset.x)}});
+document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
+ if(ds.k){const v=t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':Number(t.value)):t.value;setv(ds.k,v);
+  const dm=ds.k.match(/^crmD\.list\.(\d+)\.stage$/);if(dm){stamp(doc('crmD').list[+dm[1]]);save('crmD')}
+  if(/\.sleep\.(bed|wake)$/.test(ds.k)){const p=ds.k.replace(/\.\w+$/,''),s=val(p);if(s.bed&&s.wake){const[a,b]=[s.bed,s.wake].map(x=>N(x.slice(0,2))+N(x.slice(3))/60);setv(p+'.h',Math.round(((b-a+24)%24)*4)/4)}}
+  setTimeout(render)}
+ else if(ds.ui){if(t.value){UI[ds.ui]=ds.ui==='date'?inYear(t.value):t.value;setTimeout(render)}}
+ else if(ds.aChange==='tsubj'){T.subj=t.value;tSave()}
+ else if(ds.lift){const g=doc('gym'),l=(g.lifts[ds.lift]||[]).filter(x=>x.date!==UI.date);if(t.value!=='')l.push({date:UI.date,w:+t.value});g.lifts[ds.lift]=l.sort((a,b)=>a.date.localeCompare(b.date));save('gym');setTimeout(render)}
+ else if(ds.swipe){if(+t.value>=90){setv(dp(UI.date)+'.wo.start',new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}));render()}else t.value=0}
+ else if(ds.file&&t.files[0]){const file=t.files[0];const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=220;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,220,220);URL.revokeObjectURL(url);setv('photos.'+ds.file,c.toDataURL('image/jpeg',.8));render()};img.src=url}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),x=f.dataset.x;
+ if(f.dataset.f==='task'){const m=doc(dk(x)),d=m[x]||(m[x]={});(d.tasks||(d.tasks=[])).push({id:uid(),t:v.t,title:v.title,done:false});save(dk(x));render()}
+ if(f.dataset.f==='log'){const[type,cat]=split(v.c);doc('money').log.push({date:v.date,type,cat,amount:+v.amount,note:v.note});save('money');render()}});
+function dialAt(e,svg){const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*220-110,y=110-(e.clientY-r.top)/r.height*125;const a=Math.atan2(Math.max(0,y),x);return Math.round((3+(1-a/Math.PI)*9)*4)/4}
+let dragging=null,hold=null;
+function pages(n){const p=dp(UI.date),v=Math.max(0,N(day(UI.date).read)+n);setv(p+'.read',v);const el=$('#pages');if(el)el.textContent=v}
+document.addEventListener('pointerdown',e=>{const d=e.target.closest('#dial');if(d){e.preventDefault();dragging=dialAt(e,d);d.querySelector('circle').setAttribute('opacity',1)}
+ const h=e.target.closest('[data-hold]');if(h){const n=+h.dataset.hold;pages(n);clearInterval(hold);hold=setTimeout(function again(){pages(n);hold=setTimeout(again,120)},400)}});
+document.addEventListener('pointermove',e=>{const d=$('#dial');if(dragging!=null&&d){dragging=dialAt(e,d);const a=Math.PI*(1-(dragging-3)/9),c=d.querySelector('circle');c.setAttribute('cx',110+90*Math.cos(a));c.setAttribute('cy',110-90*Math.sin(a))}});
+function release(){if(dragging!=null){setv(dp(UI.date)+'.sleep.h',dragging);dragging=null;render()}if(hold){clearTimeout(hold);hold=null;render()}}
+addEventListener('pointerup',release);addEventListener('pointercancel',release);
+render();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+</script></body></html>
